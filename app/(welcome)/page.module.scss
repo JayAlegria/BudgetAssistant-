@@ -1,0 +1,19 @@
+.content {
+    @apply flex flex-col items-center justify-center h-full;
+    img {
+      @apply w-[15rem] h-auto object-contain m-auto;
+    }
+
+    h1 {
+       font-size: 5rem;
+       font-weight: bold;
+    }
+
+    .actions {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+    }
+}

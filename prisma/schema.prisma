@@ -1,0 +1,59 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mongodb"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id           String        @id @default(auto()) @map("_id") @db.ObjectId
+    email        String        @unique
+    name         String
+    provider     String?
+    income       Int
+    expenses     Int
+    createdAt    DateTime      @default(now())
+    updatedAt    DateTime      @updatedAt
+    transactions Transaction[]
+    accounts     Account[]
+    expenseCategory ExpenseCategory[]
+}
+
+model Transaction {
+    id              String            @id @default(auto()) @map("_id") @db.ObjectId
+    userId          String            @db.ObjectId
+    amount          Int
+    type            TransactionType
+    date            DateTime          @default(now())
+    description     String?
+    createdAt       DateTime          @default(now())
+    updatedAt       DateTime          @updatedAt
+
+    user User @relation(fields: [userId], references: [id])
+}
+
+model Account {
+    id              String            @id @default(auto()) @map("_id") @db.ObjectId
+    userId          String            @db.ObjectId 
+    balance         Int?              @default(0)
+    name            String              
+    description     String? 
+
+    user User @relation(fields: [userId], references: [id])
+}
+
+model ExpenseCategory {
+    id               String @id @default(auto()) @map("_id") @db.ObjectId
+    userId           String @db.ObjectId
+    name             String
+
+    user User @relation(fields: [userId], references: [id])
+}
+
+enum TransactionType {
+    INCOME
+    EXPENSE
+    TRANSFER
+}
